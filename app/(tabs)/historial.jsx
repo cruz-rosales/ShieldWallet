@@ -42,10 +42,9 @@ export default function HistorialScreen() {
     const registros = registrosPrevios ? JSON.parse(registrosPrevios) : [];
     setSections(agruparPorFecha(registros));
 
-    // Cargar asuntos disponibles - CORREGIDO
     const asuntosPersonalizados = await AsyncStorage.getItem('asuntosPersonalizados');
     
-    // Asuntos iniciales por defecto
+    // Asuntos por defecto
     const asuntosIniciales = [
       { label: "Uber", value: "Uber" },
       { label: "Café", value: "Café" },
@@ -56,7 +55,7 @@ export default function HistorialScreen() {
     
     let todosAsuntos = [...asuntosIniciales];
     
-    // Si hay asuntos personalizados, agregarlos
+    // Asuntos personalizados
     if (asuntosPersonalizados) {
       try {
         const asuntosPersonalizadosArray = JSON.parse(asuntosPersonalizados);
@@ -152,7 +151,7 @@ export default function HistorialScreen() {
         
         await AsyncStorage.setItem('registros', JSON.stringify(registros));
         setModalVisible(false);
-        cargarDatos(); // Recargar datos
+        cargarDatos(); 
       }
     } catch (error) {
       console.error("Error actualizando registro:", error);

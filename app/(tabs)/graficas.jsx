@@ -28,14 +28,14 @@ function obtenerFechasUnicas(registros, modo) {
     if (modo === "mes") fechas.add(r.fechaHora.slice(0, 7));
     if (modo === "año") fechas.add(r.fechaHora.slice(0, 4));
   });
-  return Array.from(fechas).sort((a, b) => a.localeCompare(b)); // Cambiado para orden ascendente
+  return Array.from(fechas).sort((a, b) => a.localeCompare(b)); 
 }
 
 function agruparPorAsunto(registros, categoriasFiltradas = []) {
   const grupos = {};
   registros.forEach(r => {
     if (categoriasFiltradas.length > 0 && !categoriasFiltradas.includes(r.asunto)) {
-      return; // Saltar si la categoría está filtrada
+      return; 
     }
     if (!grupos[r.asunto]) grupos[r.asunto] = 0;
     grupos[r.asunto] += r.cantidad;
@@ -63,7 +63,6 @@ export default function GraficasScreen() {
   const [categoriasDisponibles, setCategoriasDisponibles] = useState([]);
   const [categoriasSeleccionadas, setCategoriasSeleccionadas] = useState([]);
 
-  // Recarga los registros cada vez que la pestaña se enfoca
   useFocusEffect(
     React.useCallback(() => {
       const cargarRegistros = async () => {
@@ -71,11 +70,10 @@ export default function GraficasScreen() {
         const registros = registrosPrevios ? JSON.parse(registrosPrevios) : [];
         setRegistros(registros);
         
-        // Cargar también los asuntos personalizados
+        // Cargar los asuntos personalizados
         const asuntosPersonalizados = await AsyncStorage.getItem('asuntosPersonalizados');
         let todasCategorias = obtenerTodasLasCategorias(registros);
         
-        // Si hay asuntos personalizados, combinarlos con las categorías existentes
         if (asuntosPersonalizados) {
           const asuntosPersonalizadosArray = JSON.parse(asuntosPersonalizados);
           asuntosPersonalizadosArray.forEach(asunto => {
@@ -86,11 +84,11 @@ export default function GraficasScreen() {
         }
         
         setCategoriasDisponibles(todasCategorias);
-        setCategoriasSeleccionadas(todasCategorias); // Por defecto, todas seleccionadas
+        setCategoriasSeleccionadas(todasCategorias); 
         
         const fechasUnicas = obtenerFechasUnicas(registros, modo);
         setFechas(fechasUnicas);
-        setFechaActual(fechasUnicas[fechasUnicas.length - 1] || ""); // Cambiado para mostrar la fecha más reciente
+        setFechaActual(fechasUnicas[fechasUnicas.length - 1] || ""); 
       };
       cargarRegistros();
     }, [modo])
@@ -109,7 +107,6 @@ export default function GraficasScreen() {
     setDatosGrafica(agruparPorAsunto(filtrados, categoriasSeleccionadas));
   }, [registros, modo, fechaActual, categoriasSeleccionadas]);
 
-  // COMPORTAMIENTO INVERTIDO para la navegación de fechas
   const avanzarFecha = (dir) => {
     const idx = fechas.indexOf(fechaActual);
     const nuevoIdx = idx + dir;
@@ -162,7 +159,7 @@ export default function GraficasScreen() {
 
   return (
     <View style={styles.container}>
-      {/* Botón de agrupación */}
+      {}
       <View style={styles.topBar}>
         {agrupaciones.map(opcion => (
           <TouchableOpacity
@@ -328,7 +325,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#f5f7fa",
-    paddingTop: 50, // Aumentado para respetar la barra de estado
+    paddingTop: 50, 
     paddingHorizontal: 8,
   },
   topBar: {

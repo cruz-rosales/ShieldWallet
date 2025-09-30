@@ -4,7 +4,7 @@ import RNPickerSelect from "react-native-picker-select";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { LinearGradient } from 'expo-linear-gradient';
 
-// Asuntos iniciales
+// Asuntos predeterminados
 const asuntosIniciales = [
   { label: "Uber", value: "Uber" },
   { label: "Café", value: "Café" },
@@ -78,7 +78,6 @@ export default function HomeScreen() {
     cargarAsuntosPersonalizados();
   }, []);
 
-  // Resto de tus funciones existentes (increment, decrement, handleInputChange, etc.)
   const increment = () => {
     const newCounter = counter + 10;
     setCounter(newCounter);
@@ -166,7 +165,7 @@ export default function HomeScreen() {
           />
         </View>
 
-        {/* Desplegable de asunto y botón para agregar nuevo */}
+        {/* Desplegable de asunto y botón para agregar */}
         <View style={styles.pickerRow}>
           <View style={styles.pickerContainer}>
             <RNPickerSelect
@@ -231,7 +230,7 @@ export default function HomeScreen() {
           </View>
         </Modal>
 
-        {/* Resto de tu JSX existente */}
+        {}
         <TouchableOpacity
           style={[
             styles.registrarButton,
@@ -274,7 +273,6 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  // Tus estilos existentes...
   gradient: {
     flex: 1,
   },
@@ -339,7 +337,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: "#2196F3",
   },
-  // Nuevos estilos para la fila del picker y botón agregar
+  // Estilos para el picker y botón agregar
   pickerRow: {
     flexDirection: "row",
     alignItems: "center",
@@ -377,7 +375,6 @@ const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: "bold",
   },
-  // Estilos para el modal
   modalContainer: {
     flex: 1,
     justifyContent: "center",
@@ -442,7 +439,6 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     fontSize: 16,
   },
-  // Resto de tus estilos existentes...
   registrarButton: {
     width: "100%",
     borderRadius: 16,
